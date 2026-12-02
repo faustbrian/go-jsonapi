@@ -187,6 +187,8 @@ func (validator *documentValidator) validateDocument(document Document) {
 		validator.validateRelationshipPrimaryData(document.Data, "/data", true)
 	case Response:
 		validator.validatePrimaryData(document.Data, "/data", identityID, false, identityID)
+	case GenericDocument:
+		fallthrough
 	default:
 		validator.validatePrimaryData(document.Data, "/data", identityEither, false, identityEither)
 	}
@@ -1031,6 +1033,8 @@ func relationshipIdentityObservations(
 							identityFromIdentifier(identifier, dataPath+"/"+strconv.Itoa(index)),
 						)
 					}
+				case relationshipDataNull:
+					// Excluded by the enclosing condition.
 				}
 			}
 		}
@@ -1112,6 +1116,8 @@ func relationshipIdentifiers(relationships Relationships) []Identifier {
 						}
 					case relationshipDataMany:
 						identifiers = append(identifiers, data.many...)
+					case relationshipDataNull:
+						// Excluded by the enclosing condition.
 					}
 				}
 			}

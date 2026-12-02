@@ -359,9 +359,9 @@ func (data PrimaryData) MarshalJSON() ([]byte, error) {
 		return json.Marshal(data.one)
 	case primaryDataMany:
 		return json.Marshal(data.many)
-	default:
-		return []byte("null"), nil
+	case primaryDataNull:
 	}
+	return []byte("null"), nil
 }
 
 // Relationships maps relationship names to caller-owned relationship objects.
@@ -452,9 +452,9 @@ func (data RelationshipData) MarshalJSON() ([]byte, error) {
 		return json.Marshal(data.one)
 	case relationshipDataMany:
 		return json.Marshal(data.many)
-	default:
-		return []byte("null"), nil
+	case relationshipDataNull:
 	}
+	return []byte("null"), nil
 }
 
 // Links maps relation names to caller-owned links. Validation checks shape and

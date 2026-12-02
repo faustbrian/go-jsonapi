@@ -9,6 +9,10 @@ and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- List every enum value explicitly in the operation, primary data,
+  relationship data and validation context switches for the Golib lint
+  floor. Validation and encoding results are unchanged.
+
 - Clarify source contracts for wire presence and shallow ownership, decoder
   versus callback limits, explicit registry activation, query/backend policy,
   negotiation, cursor evidence and Atomic cleanup/durability boundaries.

@@ -323,9 +323,9 @@ func atomicRelationshipOperation(operation AtomicOperation) bool {
 		return operation.Data.kind == primaryDataMany
 	case AtomicUpdate:
 		return operation.Data.kind != primaryDataOne
-	default:
-		return false
+	case AtomicRemove:
 	}
+	return false
 }
 
 // Atomic Operations requires document-order processing: local references may
