@@ -285,10 +285,10 @@ func (codec *Codec) Unmarshal(payload []byte) (Document, error) {
 	attachLinkMembers(document.Links, documentLinks)
 	attachPrimaryMembers(document.Data, primaryMembers)
 	for index := range document.Included {
-		attachResourceMembers(&document.Included[index], includedMembers[index])
+		attachResourceMembers(&document.Included[index], includedMembers[index]) //nolint:nilaway // decodeDocument fills Included only from the "included" member, which also filled includedMembers one entry per resource.
 	}
 	for index := range document.Errors {
-		document.Errors[index].AdditionalMembers = errorMembers[index].members
+		document.Errors[index].AdditionalMembers = errorMembers[index].members //nolint:nilaway // decodeDocument fills Errors only from the "errors" member, which also filled errorMembers one entry per error.
 		attachLinkMembers(document.Errors[index].Links, errorMembers[index].links)
 		if document.Errors[index].Source != nil {
 			document.Errors[index].Source.AdditionalMembers = errorMembers[index].source
