@@ -7,6 +7,16 @@ and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Clarify source contracts for wire presence and shallow ownership, decoder
+  versus callback limits, explicit registry activation, query/backend policy,
+  negotiation, cursor evidence and Atomic cleanup/durability boundaries.
+  Record the prior null-to-empty string observation separately from the
+  subsequent decoder repair.
+
+## [2.1.0] - 2026-12-15
+
 ### Added
 
 - Add `OffsetPage` and `OffsetPage.Links`, which build JSON:API `first`,
@@ -37,12 +47,6 @@ and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - List every enum value explicitly in the operation, primary data,
   relationship data and validation context switches for the Golib lint
   floor. Validation and encoding results are unchanged.
-
-- Clarify source contracts for wire presence and shallow ownership, decoder
-  versus callback limits, explicit registry activation, query/backend policy,
-  negotiation, cursor evidence and Atomic cleanup/durability boundaries.
-  Record the prior null-to-empty string observation separately from the
-  subsequent decoder repair.
 
 ## [2.0.1] - 2026-10-14
 
@@ -329,6 +333,7 @@ the observable protocol choices covered by these entries.
 - Decouple validated changelog release dates from the wall-clock day on which
   a prepared tag is published.
 
-[Unreleased]: https://github.com/faustbrian/go-jsonapi/compare/v2.0.1...HEAD
+[Unreleased]: https://github.com/faustbrian/go-jsonapi/compare/v2.1.0...HEAD
 [1.0.0]: https://github.com/faustbrian/go-jsonapi/releases/tag/v1.0.0
 [2.0.1]: https://github.com/faustbrian/go-jsonapi/releases/tag/v2.0.1
+[2.1.0]: https://github.com/faustbrian/go-jsonapi/releases/tag/v2.1.0
