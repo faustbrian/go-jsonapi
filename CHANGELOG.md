@@ -7,6 +7,17 @@ and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Add `OffsetPage` and `OffsetPage.Links`, which build JSON:API `first`,
+  `last`, `prev` and `next` links for offset pagination from the request URL,
+  offset, size, total and an optional maximum offset. Unavailable links are
+  null, other query parameters are kept, custom member names must belong to
+  the `page` family, and a malformed request query returns a 400
+  `*QueryError`. Record the link choices as a new decision:
+  - JSONAPI-DEC-014
+    sha256:798fc277cd7c8414f3a4313a9e0650a4fc1b5bdaef4d57d8d73aa10a5b0c39b7
+
 ### Documentation
 
 - Record the 2026-12-15 specification authority review. RFC 8259 Erratum

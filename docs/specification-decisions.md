@@ -430,6 +430,40 @@ link to their replacement.
 - **Upstream status:** RFC 9110 errata are monitored separately; no accepted erratum selects an application-specific JSON:API tie-break, and Errata 9162 and 9164 were rejected on 2026-11-13.
 - **Reconsider when:** An HTTP revision or JSON:API profile defines an explicit representation tie-break.
 
+## JSONAPI-DEC-014: Offset pagination links
+- **Status:** resolved
+- **Owner:** jsonapi maintainers
+- **Classification:** omission
+- **Decision scope:** application-policy
+- **Specification:** JSON:API 1.1
+- **Version:** JSON:API 1.1 at json-api/json-api 52fc018adcc15358cb0f9d3de119f7e0fbe34ea6
+- **Source authority:** jsonapi-1.1-source
+- **Authoritative URL:** https://raw.githubusercontent.com/json-api/json-api/52fc018adcc15358cb0f9d3de119f7e0fbe34ea6/_format/1.1/index.md
+- **Section:** Fetching Data: Pagination
+- **Requirement strength:** not specified
+- **Issue:** JSON:API 1.1 requires the first, last, prev and next keys and a null or omitted value for an unavailable link, reserves the page family, and leaves the pagination strategy, member names and page arithmetic to the server.
+- **Credible interpretations:**
+  - Omit unavailable pagination links.
+  - Always emit all four keys with null for unavailable links.
+  - Align last and prev with the current offset.
+  - Align last with the zero-based grid of the page size.
+- **Known peer behavior:** No maintained JSON:API peer is assessed for offset pagination link arithmetic.
+- **Selected behavior:** OffsetPage.Links always emits first, last, prev and next with null for unavailable links, uses page[offset] and page[size] unless the caller names other single-member page family parameters, puts last on the zero-based grid of the page size capped by an optional maximum offset, steps prev back by the page size clamped to zero or to last when the offset is past it, and nulls next when it reaches the total or would exceed the maximum offset.
+- **Rationale:** Four always-present keys remove existence checks for clients, page family members keep reserved query names, and a fixed zero-based grid gives every client the same last link regardless of its current offset.
+- **Security consequences:** A malformed request query returns a 400 query error instead of being silently dropped, other query parameters are preserved and escaped once, and links never point past a configured maximum offset.
+- **Resource consequences:** Link construction is constant work over the parsed request query and rejects offset and size combinations that overflow int.
+- **Compatibility consequences:** At an unaligned offset, last and prev follow the zero-based grid and can overlap the current page.
+- **Wire consequences:** Pagination links carry the page family offset and size members in url.Values.Encode order with percent-encoded brackets.
+- **Executable evidence:** TestOffsetPageLinks, TestOffsetPageLinksRespectMaxOffset, TestOffsetPageLinksKeepOtherParametersAndCustomNames, TestOffsetPageLinksRejectMalformedQueryAsBadRequest, TestOffsetPageLinksRequirePageFamilyParameters, TestOffsetPageLinksRejectInvalidInput, TestOffsetPageLinksFormAValidCollectionDocument
+- **Fixture evidence:** offset_page_test.go
+- **Fuzz evidence:** FuzzOffsetPageLinks
+- **Interoperability evidence:** not assessed
+- **Differential evidence:** not assessed
+- **Public APIs:** OffsetPage, OffsetPage.Links, OffsetPageOffsetParameter, OffsetPageSizeParameter
+- **Documentation:** docs/specification-decisions.md, docs/api.md, docs/conformance.md
+- **Upstream status:** JSON:API 1.1 leaves the pagination strategy open; no published profile defines offset pagination links.
+- **Reconsider when:** JSON:API or a published profile defines offset pagination members or link arithmetic.
+
 ## Authority review history
 
 | Reviewed | Authority | Disposition | Decision impact |

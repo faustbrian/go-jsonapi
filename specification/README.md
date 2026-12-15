@@ -45,6 +45,7 @@ library and remain explicitly unassessed rather than inferred.
 | JSONAPI-DEC-011 | Duplicate JSON object members |
 | JSONAPI-DEC-012 | Link relation type validation |
 | JSONAPI-DEC-013 | HTTP media range precedence and ties |
+| JSONAPI-DEC-014 | Offset pagination links |
 
 When a governing specification or accepted erratum changes a represented
 document, retain the old fixture in history, update the fixture from the

@@ -70,7 +70,7 @@ decisions; it tests the owned nested module without adding peer dependencies to
 the public module. Existing fixtures and independent specification policy remain
 authoritative.
 
-`make check-full` retains full operations, all nine native 2s fuzz budgets,
+`make check-full` retains full operations, all ten native 2s fuzz budgets,
 conformance, interoperability, documentation and benchmarks. Relevant release
 qualification remains `golib release dry-run --module .` and the selected full
 root release job; see [releasing](docs/releasing.md). Select full/release checks
@@ -82,10 +82,11 @@ public-release qualification.
 
 The owner-level [selected-assurance caller](.github/workflows/assurance.yml) is
 configured for main only, on day 11 of each month at 05:41 UTC. It selects one
-of the 9 current declared root-module fuzz targets using the shared UTC-week
+of the 10 current declared root-module fuzz targets using the shared UTC-week
 rotation, with 30 seconds of active exploration. The selected risks are:
 canonical and Atomic document round trips, query determinism, cursor bounds,
-media negotiation, registered members and cursor metadata.
+media negotiation, registered members, cursor metadata and offset pagination
+links.
 The root targets are in-process codec and protocol checks. The owned nested
 interoperability module and historical manual diagnostics retain their separate
 full contracts; this lane does not qualify maintained peers or Atomic execution.

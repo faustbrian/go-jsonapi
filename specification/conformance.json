@@ -156,6 +156,18 @@
       "differential_evidence": [],
       "differential_classification": "not assessed",
       "public_behavior": ["Accept specificity and quality precede a canonical supported-representation tie-break."]
+    },
+    {
+      "id": "JSONAPI-DEC-014",
+      "authoritative_sources": ["jsonapi-1.1-source"],
+      "executable_evidence": ["TestOffsetPageLinks", "TestOffsetPageLinksRespectMaxOffset", "TestOffsetPageLinksKeepOtherParametersAndCustomNames", "TestOffsetPageLinksRejectMalformedQueryAsBadRequest", "TestOffsetPageLinksRequirePageFamilyParameters", "TestOffsetPageLinksRejectInvalidInput", "TestOffsetPageLinksFormAValidCollectionDocument"],
+      "fixtures": ["offset_page_test.go"],
+      "fuzz": ["FuzzOffsetPageLinks"],
+      "interoperability_evidence": [],
+      "interoperability_classification": "not assessed",
+      "differential_evidence": [],
+      "differential_classification": "not assessed",
+      "public_behavior": ["Offset pagination links always carry four keys with null for unavailable pages, use page family members, and follow a zero-based size grid capped by an optional maximum offset."]
     }
   ]
 }

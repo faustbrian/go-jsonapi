@@ -57,6 +57,7 @@ runs on comparable hardware before declaring a regression.
 | `FuzzNegotiation` | media types | canonical/selected content types remain acceptable |
 | `FuzzConstructedDocumentValidation` | constructed core documents | repeated validation has a stable outcome |
 | `FuzzMemberRegistry` | extension registrations and values | accepted registrations round trip through their codec |
+| `FuzzOffsetPageLinks` | offset pagination links | every link matches an independent first/last/prev/next model and keeps other query parameters |
 | `FuzzCursorMetadata` | page and item metadata | accepted metadata round trips exactly |
 | `FuzzMarshalUnmarshalRoundTrip` | constructed documents | valid UTF-8 models retain canonical bytes across a codec round trip |
 

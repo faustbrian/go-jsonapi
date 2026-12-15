@@ -71,6 +71,11 @@ operations:
         fuzz: '^FuzzMarshalUnmarshalRoundTrip$'
         budget: 2s
         timeout: 2m
+      - type: go-test
+        packages: ["."]
+        fuzz: '^FuzzOffsetPageLinks$'
+        budget: 2s
+        timeout: 2m
   - module: "."
     gate: conformance
     steps:
