@@ -362,7 +362,7 @@ link to their replacement.
 - **Differential evidence:** not assessed
 - **Public APIs:** Unmarshal, UnmarshalWith, Codec.Unmarshal, UnmarshalAtomic
 - **Documentation:** docs/specification-decisions.md, docs/conformance.md
-- **Upstream status:** RFC 8259 errata are monitored separately; no accepted erratum selects duplicate-member processing.
+- **Upstream status:** RFC 8259 errata are monitored separately; no accepted erratum selects duplicate-member processing, and Erratum 9095, held for document update on 2026-12-02, concerns charset parameters that this package never accepts or emits.
 - **Reconsider when:** A governing JSON or JSON:API revision defines a different deterministic duplicate-member policy.
 
 ## JSONAPI-DEC-012: Link relation type validation
@@ -394,7 +394,7 @@ link to their replacement.
 - **Differential evidence:** not assessed
 - **Public APIs:** LinkObject, Document.Validate, Marshal, Unmarshal
 - **Documentation:** docs/specification-decisions.md, docs/conformance.md
-- **Upstream status:** RFC 8288 errata are monitored separately; no accepted erratum changes the selected relation grammar.
+- **Upstream status:** RFC 8288 errata are monitored separately; no accepted erratum changes the selected relation grammar, and Erratum 9381, held for document update on 2026-12-02, changes only HTTP Link header parsing, which this package does not implement.
 - **Reconsider when:** The IANA relation registry or a successor to RFC 8288 changes extension relation syntax.
 
 ## JSONAPI-DEC-013: HTTP media range precedence and ties
@@ -427,7 +427,7 @@ link to their replacement.
 - **Differential evidence:** not assessed
 - **Public APIs:** Negotiator.NegotiateAccept, MediaType.String
 - **Documentation:** docs/specification-decisions.md, docs/conformance.md
-- **Upstream status:** RFC 9110 errata are monitored separately; no accepted erratum selects an application-specific JSON:API tie-break.
+- **Upstream status:** RFC 9110 errata are monitored separately; no accepted erratum selects an application-specific JSON:API tie-break, and Errata 9162 and 9164 were rejected on 2026-11-13.
 - **Reconsider when:** An HTTP revision or JSON:API profile defines an explicit representation tie-break.
 
 ## JSONAPI-DEC-014: Offset pagination links
@@ -470,6 +470,9 @@ link to their replacement.
 | --- | --- | --- | --- |
 | 2026-09-03 | RFC 9110 Erratum 9162 | Behavior-neutral. The reported change clarifies that repeated HTTP field lines are combined with comma-space. `NegotiateAccept` receives the caller-combined field value, splits on commas, and trims candidate whitespace, so comma and comma-space separators have identical results. | `JSONAPI-DEC-013` remains unchanged, including its precedence, quality, and canonical tie-break policy. The prior monitor digest was `38bd006c96f8963d58573f704c5313a5f81968b90738c03ade0b036ec7bbdf4b`; the reviewed response is now bound by `specification/monitoring.json`. |
 | 2026-10-06 | [RFC 9110 Erratum 9164](https://errata.rfc-editor.org/search/?rfc_number=9110&presentation=records), reported 2026-09-07 | Still Reported, not Verified. The proposal explains that Appendix A uses equivalent ABNF normalization beyond list expansion: joined quoted terminals, hexadecimal case-sensitive terminals, and shortened repetition bounds. The media-range alternatives and zero-to-three quality-fraction digits define the same language in the body and appendix; `acceptCandidate` and `parseQuality` already implement those unchanged constraints. | `JSONAPI-DEC-013` and its evidence remain unchanged. The RFC publication still matches `21c1cdce6ab0e5509b04d84a28000836c7a087cf786efe6f04877ebfff47232a`. Removing only the new 9164 record and reducing the Reported count from two to one exactly reproduces the prior response digest `1f6790054c0cdb2f2a70a94fa2b9c73b09a4ee0578a32b4a3006ed0ecfaac86d`. This narrow review refreshes only `rfc9110-errata`; it does not reset the global review date or claim a fresh review of other authorities. |
+| 2026-12-15 | [RFC 8259 Erratum 9095](https://errata.rfc-editor.org/search/?rfc_number=8259&presentation=records), held for document update 2026-12-02 | Behavior-neutral. The erratum concerns the media type's charset parameter. `CheckContentType` rejects a charset parameter with 415, `NegotiateAccept` skips charset-bearing candidates and returns 406 when none remain, and the package never emits charset. Reviewed by an independent correctness reviewer on 2026-12-15, verdict approve re-attestation. | `JSONAPI-DEC-011` behavior and evidence remain unchanged; its upstream status now names the held erratum. `rfc8259-errata` is rebound to the reviewed response. |
+| 2026-12-15 | [RFC 8288 Erratum 9381](https://errata.rfc-editor.org/search/?rfc_number=8288&presentation=records), held for document update 2026-12-02 | Behavior-neutral. The erratum changes Appendix B.2 HTTP Link header field parsing. The package validates link relation values inside JSON:API link objects and implements no Link header parser. Reviewed by an independent correctness reviewer on 2026-12-15, verdict approve re-attestation. | `JSONAPI-DEC-012` behavior and evidence remain unchanged; its upstream status now names the held erratum. `rfc8288-errata` is rebound to the reviewed response. |
+| 2026-12-15 | [RFC 9110 Errata 9162 and 9164](https://errata.rfc-editor.org/search/?rfc_number=9110&presentation=records), rejected 2026-11-13 | No change. Both reported errata were rejected, so the 2026-09-03 and 2026-10-06 dispositions above, which recorded 9164 as Reported, are superseded and nothing applies. Reviewed by an independent correctness reviewer on 2026-12-15, verdict approve re-attestation. | `JSONAPI-DEC-013` behavior and evidence remain unchanged; its upstream status records the rejections. `rfc9110-errata` is rebound to the reviewed response. This review also resets the global review date to 2026-12-15; every other pinned authority still matches its recorded digest. |
 
 ## Unresolved decisions
 
