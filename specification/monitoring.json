@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-09-03",
+  "reviewed_at": "2026-12-15",
   "review_interval_days": 90,
   "authorities": [
     {
@@ -80,7 +80,7 @@
       "kind": "errata",
       "version": "",
       "url": "https://errata.rfc-editor.org/search/?rfc_number=8259&presentation=records",
-      "sha256": "5819db2e0233addf17ed540db88cf92cbefda5a60c38877e0d4cbf6b876b7cf4",
+      "sha256": "41d580ba3fbe2147b00e8197897d7a36a38cae16e56d4bf05b50b314f1de5933",
       "specifications": ["RFC 8259 JSON"]
     },
     {
@@ -96,7 +96,7 @@
       "kind": "errata",
       "version": "",
       "url": "https://errata.rfc-editor.org/search/?rfc_number=8288&presentation=records",
-      "sha256": "56250be86ce9674c5bc16141bfe73a7685fc7a0f13a5f882bfa7c020b5273465",
+      "sha256": "d5e0ab5264e4f031c424e24fa2198d8a4e4ece6980d314fbb3b3eab99d7ba22c",
       "specifications": ["RFC 8288 Web Linking"]
     },
     {
@@ -112,7 +112,7 @@
       "kind": "errata",
       "version": "",
       "url": "https://errata.rfc-editor.org/search/?rfc_number=9110&presentation=records",
-      "sha256": "cec32fd170146656d933f627b512f2e027ae5c3592f5ec7760c3627493b30505",
+      "sha256": "bdd312bd1c1dc5b04ac86286bf6f1eca35fb70371c3900d8638fe98ba16c963f",
       "specifications": ["RFC 9110 HTTP Semantics"]
     }
   ]
