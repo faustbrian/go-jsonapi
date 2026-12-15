@@ -186,6 +186,28 @@ arrays on update are relationship operations; a single update object remains
 valid for either a resource or to-one relationship target. The application
 still verifies that the URI resolves to the matching endpoint kind.
 
+## Offset Pagination Links
+
+| API | Purpose |
+| --- | --- |
+| `OffsetPage` | Request URL, offset, size and total of one offset page |
+| `OffsetPage.Links` | Build `first`, `last`, `prev` and `next` links |
+| `OffsetPageOffsetParameter`, `OffsetPageSizeParameter` | Default `page[offset]` and `page[size]` members |
+
+`Links` copies the request URL, keeps its other query parameters and replaces
+the two page members, escaping each name and value once. Custom member names
+must be single `page` family members such as `page[start]`. All four links are
+present; `prev` and `next` are null when unavailable.
+
+`last` sits on the zero-based grid of the page size, so at an unaligned offset
+it and `prev` can overlap the current page; when the offset is past `last`,
+`prev` points at `last`. Set `MaxOffset` to the largest offset the server
+accepts: offsets above it are rejected, `next` is null when it would exceed
+it, and `last` is capped at the largest grid offset not above it. A malformed
+request query returns a `*QueryError` with status 400. The choices are recorded
+as `JSONAPI-DEC-014`. Offset pagination is base JSON:API behavior; it does not
+activate the Cursor Pagination profile.
+
 ## Cursor Pagination
 
 | API | Purpose |

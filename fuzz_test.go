@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/url"
 	"reflect"
+	"strconv"
 	"testing"
 	"unicode/utf8"
 )
@@ -301,6 +302,85 @@ func FuzzMarshalUnmarshalRoundTrip(f *testing.F) {
 		}
 		if !reflect.DeepEqual(payload, canonical) {
 			t.Fatalf("round trip changed canonical bytes: %q != %q", payload, canonical)
+		}
+	})
+}
+
+// FuzzOffsetPageLinks drives untrusted request queries, page positions and
+// an optional maximum offset through OffsetPage.Links. Accepted input must
+// match an independent model of first, last, prev and next exactly, carry the
+// page size, and keep every other query parameter unchanged.
+func FuzzOffsetPageLinks(f *testing.F) {
+	f.Add("sort=-created&page%5Boffset%5D=4", 4, 2, 5, -1)
+	f.Add("page%zz=1", 0, 1, 0, -1)
+	f.Add("", 0, 0, -1, 3)
+	f.Add("a=1&a=2", 1<<62, 1<<62, 1, -1)
+	f.Add("", 9, 2, 100, 9)
+	f.Add("", 10, 2, 5, 50)
+
+	f.Fuzz(func(t *testing.T, rawQuery string, offset, size, total, maxOffset int) {
+		request := &url.URL{Path: "/articles", RawQuery: rawQuery}
+		page := OffsetPage{URL: request, Offset: offset, Size: size, Total: total}
+		// A negative fuzzed maximum means no bound; the error path for a
+		// negative MaxOffset is covered by the table tests.
+		if maxOffset >= 0 {
+			page.MaxOffset = &maxOffset
+		}
+		links, err := page.Links()
+		if err != nil {
+			if links != nil {
+				t.Fatalf("failed Links() returned %v", links)
+			}
+			return
+		}
+		original, _ := url.ParseQuery(rawQuery)
+		original.Del(OffsetPageOffsetParameter)
+		original.Del(OffsetPageSizeParameter)
+
+		last := 0
+		if total > 0 {
+			last = (total - 1) / size * size
+		}
+		if maxOffset >= 0 && maxOffset/size*size < last {
+			last = maxOffset / size * size
+		}
+		want := map[string]int{"first": 0, "last": last, "prev": -1, "next": -1}
+		if offset > last {
+			want["prev"] = last
+		} else if offset > 0 {
+			want["prev"] = max(offset-size, 0)
+		}
+		if offset+size < total && (maxOffset < 0 || offset+size <= maxOffset) {
+			want["next"] = offset + size
+		}
+		if len(links) != 4 {
+			t.Fatalf("Links() = %v, want four pagination links", links)
+		}
+		for name, wantOffset := range want {
+			link := links[name]
+			if wantOffset < 0 {
+				if !link.null {
+					t.Fatalf("%s = %q, want null", name, link.href)
+				}
+				continue
+			}
+			if link.null {
+				t.Fatalf("%s is null, want offset %d", name, wantOffset)
+			}
+			target, parseErr := url.Parse(link.href)
+			if parseErr != nil {
+				t.Fatalf("%s href %q does not parse: %v", name, link.href, parseErr)
+			}
+			query := target.Query()
+			if query.Get(OffsetPageOffsetParameter) != strconv.Itoa(wantOffset) ||
+				query.Get(OffsetPageSizeParameter) != strconv.Itoa(size) {
+				t.Fatalf("%s href %q, want offset %d and size %d", name, link.href, wantOffset, size)
+			}
+			query.Del(OffsetPageOffsetParameter)
+			query.Del(OffsetPageSizeParameter)
+			if !reflect.DeepEqual(query, original) {
+				t.Fatalf("%s href %q changed other parameters %v", name, link.href, original)
+			}
 		}
 	})
 }

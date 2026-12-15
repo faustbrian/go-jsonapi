@@ -37,7 +37,7 @@ overlapping peer surface remain visibly unassessed.
 | Core | [Include paths and response member presence](https://jsonapi.org/format/#fetching-includes) | parsed paths plus `IncludePresent`; response expansion remains application-owned | `query_test.go`, `docs/adoption.md` |
 | Core | [Sparse fieldsets](https://jsonapi.org/format/#fetching-sparse-fieldsets) | fieldset parser | `query_test.go` |
 | Core | [Sorting](https://jsonapi.org/format/#fetching-sorting) | ordered sort parser; support policy hook | `query_test.go`, `cursor_test.go` |
-| Core | [Pagination](https://jsonapi.org/format/#fetching-pagination) | parameter preservation and collection-only link validation | `query_test.go`, `validation_edge_test.go` |
+| Core | [Pagination](https://jsonapi.org/format/#fetching-pagination) | parameter preservation, collection-only link validation, and offset `first`/`last`/`prev`/`next` links with null for unavailable pages | `query_test.go`, `validation_edge_test.go`, `offset_page_test.go` |
 | Core | [Filtering](https://jsonapi.org/format/#fetching-filtering) | family preservation; filter semantics remain application-owned | `query_test.go`, `docs/adoption.md` |
 | Core | [Creating resources](https://jsonapi.org/format/#crud-creating) | create validation context | `context_validation_test.go` |
 | Core | [Updating resources](https://jsonapi.org/format/#crud-updating) | update and endpoint-identity context | `context_validation_test.go` |
