@@ -7,6 +7,20 @@ and releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Documentation
+
+- Record the 2026-12-15 specification authority review. RFC 8259 Erratum
+  9095 and RFC 8288 Erratum 9381 are held for document update and do not
+  affect behavior, and RFC 9110 Errata 9162 and 9164 were rejected. The
+  three errata monitors are rebound to the reviewed responses and the
+  decisions' upstream status is refreshed:
+  - JSONAPI-DEC-011
+    sha256:34fd07b6c513183c3dd19d0a822deed6241c9836954e63f653e150d80073f6b7
+  - JSONAPI-DEC-012
+    sha256:a44eb28e25f43e5f4e86da024f11b10168491498ee5f31387943d2b788db2635
+  - JSONAPI-DEC-013
+    sha256:69d7e88171d71477bacdea8f660d48fcdc96e02e86449c75bb3009b14d45c818
+
 ### Changed
 
 - List every enum value explicitly in the operation, primary data,

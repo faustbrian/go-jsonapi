@@ -425,7 +425,7 @@
       "interoperability_evidence": [],
       "public_apis": ["Unmarshal", "UnmarshalWith", "Codec.Unmarshal", "UnmarshalAtomic"],
       "documentation": ["docs/specification-decisions.md", "docs/conformance.md"],
-      "upstream_status": "RFC 8259 errata are monitored separately; no accepted erratum selects duplicate-member processing.",
+      "upstream_status": "RFC 8259 errata are monitored separately; no accepted erratum selects duplicate-member processing, and Erratum 9095, held for document update on 2026-12-02, concerns charset parameters that this package never accepts or emits.",
       "reconsider_when": "A governing JSON or JSON:API revision defines a different deterministic duplicate-member policy."
     },
     {
@@ -458,7 +458,7 @@
       "interoperability_evidence": [],
       "public_apis": ["LinkObject", "Document.Validate", "Marshal", "Unmarshal"],
       "documentation": ["docs/specification-decisions.md", "docs/conformance.md"],
-      "upstream_status": "RFC 8288 errata are monitored separately; no accepted erratum changes the selected relation grammar.",
+      "upstream_status": "RFC 8288 errata are monitored separately; no accepted erratum changes the selected relation grammar, and Erratum 9381, held for document update on 2026-12-02, changes only HTTP Link header parsing, which this package does not implement.",
       "reconsider_when": "The IANA relation registry or a successor to RFC 8288 changes extension relation syntax."
     },
     {
@@ -492,7 +492,7 @@
       "interoperability_evidence": [],
       "public_apis": ["Negotiator.NegotiateAccept", "MediaType.String"],
       "documentation": ["docs/specification-decisions.md", "docs/conformance.md"],
-      "upstream_status": "RFC 9110 errata are monitored separately; no accepted erratum selects an application-specific JSON:API tie-break.",
+      "upstream_status": "RFC 9110 errata are monitored separately; no accepted erratum selects an application-specific JSON:API tie-break, and Errata 9162 and 9164 were rejected on 2026-11-13.",
       "reconsider_when": "An HTTP revision or JSON:API profile defines an explicit representation tie-break."
     }
   ]
