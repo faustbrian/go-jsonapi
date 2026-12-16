@@ -3,6 +3,20 @@
   "entries": [
     {
       "rule_id": "nil-flow",
+      "path": "member_codec.go",
+      "message_key": "nil-map-write",
+      "source_fingerprint": "06b6867ec0d78316bebdd0f69f9f4a8de858874894e7e96851bd71648d255a58",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "member_codec.go",
+      "message_key": "nil-map-write",
+      "source_fingerprint": "778541e709a8c196e51d1cfb47f4c2e6e434507b3639507f781e793f844129f9",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
       "path": "member_codec_defense_test.go",
       "message_key": "nil-dereference",
       "source_fingerprint": "f1dd95028d385e6a78ff5c6b783f7d2361af384350604ed2049f5747adef9a0f",
