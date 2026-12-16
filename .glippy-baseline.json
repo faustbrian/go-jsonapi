@@ -2,6 +2,13 @@
   "schema_version": 2,
   "entries": [
     {
+      "rule_id": "context/no-background",
+      "path": "atomic_execute.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "502fb9319ab57ef8ff5212d258f83524196f351802497fe90affa4fabb998d9c",
+      "count": 1
+    },
+    {
       "rule_id": "nil-flow",
       "path": "member_codec.go",
       "message_key": "nil-map-write",
