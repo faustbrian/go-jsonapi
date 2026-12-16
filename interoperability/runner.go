@@ -53,10 +53,10 @@ type observation struct {
 func main() {
 	observations, err := observe()
 	if err != nil {
-		panic(err)
+		panic(err) //glippy:ignore-line lifecycle/no-process-control -- interoperability runner main: the process entrypoint fails fast
 	}
 	if err := write(os.Stdout, observations); err != nil {
-		panic(err)
+		panic(err) //glippy:ignore-line lifecycle/no-process-control -- interoperability runner main: the process entrypoint fails fast
 	}
 }
 

@@ -186,7 +186,7 @@ func atomicExecutionFailure(
 		Cause:          cause,
 		// Detach cancellation so cleanup is attempted; the application adapter
 		// must supply its own bound because this helper adds no deadline.
-		RollbackCause: rollbackAtomicSafely(context.WithoutCancel(ctx), transaction),
+		RollbackCause: rollbackAtomicSafely(context.WithoutCancel(ctx), transaction), //glippy:ignore-line context/no-background -- detached rollback so cleanup is attempted after the caller is canceled; the adapter bounds it
 	}
 }
 
