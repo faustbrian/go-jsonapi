@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-flow",
+      "path": "member_codec_defense_test.go",
+      "message_key": "nil-dereference",
+      "source_fingerprint": "f1dd95028d385e6a78ff5c6b783f7d2361af384350604ed2049f5747adef9a0f",
+      "count": 1
+    }
+  ]
+}
