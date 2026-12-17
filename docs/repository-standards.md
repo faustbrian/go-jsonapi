@@ -32,17 +32,15 @@ concepts.
 
 ## Mandatory Automation
 
-This repository owns one pinned-SHA CI workflow, including its existing manual
-diagnostic and full root release selectors. Ordinary CI consumes the qualified
-public verifier and retains applicable dependency/security checks and fail-closed
-Required aggregation. Ordinary verification uses Go 1.27.2; public and interoperability
+This repository owns one pinned-SHA CI workflow. It runs `scripts/check.sh`
+with tools pinned in `tools/go.mod`, retains dependency/security checks and
+fail-closed Required aggregation. Ordinary verification uses Go 1.27.2; public and interoperability
 module minima remain Go 1.27.0.
 
-The actual Make interface is `inventory`, `repository-check`, `cohesion`,
-`interoperability`, bounded local `check`/`ci`, and explicit full `check-full`.
-Standalone root tests do not require the optional interoperability workspace.
+The Make interface is `interoperability`; `scripts/check.sh` runs every other
+check. Standalone root tests do not require the optional interoperability workspace.
 See [contributor verification](../CONTRIBUTING.md#verification) for focused
-fuzzing, optional mutation and relevant protocol/integration/release boundaries.
+fuzzing and relevant protocol/integration boundaries.
 
 The package family shares the `GO-SAFETY-1` baseline. It forbids `unsafe`,
 cgo, and `go:linkname` in production code and standardizes ownership,

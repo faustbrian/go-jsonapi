@@ -37,6 +37,5 @@ Recognized string members in core and Atomic documents reject JSON null with
 an inspectable `DecodeError` at the member's JSON Pointer. A present empty
 string remains distinct from an omitted member; valid null primary/linkage
 data, null links and null attribute values retain their own protocol semantics.
-This fixes the prior null-to-empty normalization recorded in the
-[source documentation audit](source-documentation-audit.md). It does not add
+This fixes the prior null-to-empty normalization. It does not add
 application-level identity, authorization or callback validation.

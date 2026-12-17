@@ -50,7 +50,7 @@ must include explicit release notes.
 ## Go support
 
 Unpublished v2 source requires Go 1.27.0 or later. The exact minimum is declared in
-`go.mod`, `.go-version`, and `modules.json`. Raising it requires release notes
+`go.mod` and `.go-version`. Raising it requires release notes
 and a new release; consumers on older toolchains remain on the last compatible
 release.
 
