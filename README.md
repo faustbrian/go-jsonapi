@@ -2,8 +2,6 @@
 
 [![CI](https://github.com/faustbrian/go-jsonapi/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-jsonapi/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-required-blue)](https://github.com/faustbrian/go-jsonapi/actions/workflows/ci.yml)
-[![Mutation](https://img.shields.io/badge/mutation-local_and_scheduled-blue)](CONTRIBUTING.md#verification)
-[![Documentation](https://img.shields.io/badge/docs-structural_checks_in_CI-blue)](docs/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-jsonapi/v2.svg)](https://pkg.go.dev/github.com/faustbrian/go-jsonapi/v2)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-jsonapi?sort=semver)](https://github.com/faustbrian/go-jsonapi/releases)
 [![Go](https://img.shields.io/badge/go-1.27.0-00ADD8?logo=go)](https://go.dev/)
@@ -87,17 +85,12 @@ Release history is maintained in [CHANGELOG.md](CHANGELOG.md). For help and
 responsible disclosure, use the [support](SUPPORT.md) and
 [security](SECURITY.md) policies.
 
-For ecosystem-wide selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Protocols and descriptions family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).
-
 ## Development
 
-Start isolated root changes with `GOWORK=off go test ./...`. With the public
-verifier pinned in `.golib.yaml`, `make check` and `make ci` select bounded local
-verification; `make check-full` retains explicit full assurance. See
-[contributor verification](CONTRIBUTING.md#verification) for focused 2s fuzzing,
-optional mutation and relevant protocol, ownership and release checks.
+Start isolated root changes with `GOWORK=off go test ./...`. Run
+`scripts/check.sh` for the same checks CI runs. See
+[contributor verification](CONTRIBUTING.md#verification) for focused 2s fuzzing
+and relevant protocol and ownership checks.
 
 Run `make interoperability` to reproduce the pinned maintained-peer decision
 matrix without adding competitor dependencies to the public module.

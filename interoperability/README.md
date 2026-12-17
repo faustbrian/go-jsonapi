@@ -13,6 +13,3 @@ selects the current root source and reports that distinct workspace identity.
 The harness is not an installable library and does not define application
 compatibility policy. Run it from the repository root with
 `make interoperability`.
-
-See the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.4.0/docs/ecosystem/README.md)
-for package-family and ownership guidance.
